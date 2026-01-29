@@ -1,0 +1,29 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Football Predictor API",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8000"
+    }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "Health check"
+      }
+    },
+    "/train": {
+      "post": {
+        "summary": "Train the predictor"
+      }
+    },
+    "/predict": {
+      "post": {
+        "summary": "Predict match score"
+      }
+    }
+  }
+}

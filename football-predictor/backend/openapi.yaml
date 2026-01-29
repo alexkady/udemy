@@ -1,0 +1,124 @@
+openapi: 3.0.3
+info:
+  title: Football Predictor API
+  version: 1.0.0
+servers:
+  - url: http://localhost:8000
+paths:
+  /health:
+    get:
+      summary: Health check
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+  /train:
+    post:
+      summary: Train the predictor
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TrainRequest'
+      responses:
+        '200':
+          description: Training complete
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TrainResponse'
+  /predict:
+    post:
+      summary: Predict match score
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PredictRequest'
+      responses:
+        '200':
+          description: Prediction
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PredictResponse'
+components:
+  schemas:
+    MatchRecord:
+      type: object
+      properties:
+        home_goals:
+          type: integer
+          minimum: 0
+        away_goals:
+          type: integer
+          minimum: 0
+      required:
+        - home_goals
+        - away_goals
+    TrainRequest:
+      type: object
+      properties:
+        matches:
+          type: array
+          items:
+            $ref: '#/components/schemas/MatchRecord'
+      required:
+        - matches
+    TrainResponse:
+      type: object
+      properties:
+        trained:
+          type: boolean
+        avg_home:
+          type: number
+        avg_away:
+          type: number
+        samples:
+          type: integer
+      required:
+        - trained
+        - avg_home
+        - avg_away
+        - samples
+    PredictRequest:
+      type: object
+      properties:
+        home_team:
+          type: string
+        away_team:
+          type: string
+      required:
+        - home_team
+        - away_team
+    PredictResponse:
+      type: object
+      properties:
+        home_team:
+          type: string
+        away_team:
+          type: string
+        predicted_home_goals:
+          type: number
+        predicted_away_goals:
+          type: number
+      required:
+        - home_team
+        - away_team
+        - predicted_home_goals
+        - predicted_away_goals
+    HealthResponse:
+      type: object
+      properties:
+        status:
+          type: string
+        trained:
+          type: boolean
+      required:
+        - status
+        - trained
